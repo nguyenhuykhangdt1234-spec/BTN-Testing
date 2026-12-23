@@ -2,8 +2,6 @@
 
 namespace App\Services;
 
-use App\Support\DefectSwitch;
-
 class TuitionCalculator
 {
     public const PRICE_PER_CREDIT = 450_000;
@@ -13,10 +11,7 @@ class TuitionCalculator
     {
         $base = max(0, $credits) * self::PRICE_PER_CREDIT;
         $creditBalance = max(0, $creditBalance);
-        $appliedBalance = (new DefectSwitch)->active('unit_credit_balance_rounding')
-            ? intdiv($creditBalance, 100_000) * 100_000
-            : $creditBalance;
-        $total = max(0, $base - $appliedBalance);
+        $total = max(0, $base - $creditBalance);
 
         return compact('base', 'creditBalance', 'total');
     }
