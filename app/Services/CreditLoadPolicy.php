@@ -2,8 +2,6 @@
 
 namespace App\Services;
 
-use App\Support\DefectSwitch;
-
 class CreditLoadPolicy
 {
     public const MAX_CREDITS_PER_TERM = 30;
@@ -15,10 +13,7 @@ class CreditLoadPolicy
     {
         $totalCredits = $currentCredits + $requestedCredits;
         $validInput = $currentCredits >= 0 && $requestedCredits > 0;
-        $withinLimit = (new DefectSwitch)->active('unit_credit_limit_comparison')
-            ? $totalCredits < self::MAX_CREDITS_PER_TERM
-            : $totalCredits <= self::MAX_CREDITS_PER_TERM;
-        $allowed = $validInput && $withinLimit;
+        $allowed = $validInput && $totalCredits <= self::MAX_CREDITS_PER_TERM;
 
         return [
             'allowed' => $allowed,
