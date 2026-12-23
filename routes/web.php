@@ -7,6 +7,7 @@ use App\Http\Controllers\CertificateRequestController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegistrationController;
+use App\Http\Controllers\RegistrationSlipController;
 use App\Http\Controllers\SectionController;
 use Illuminate\Support\Facades\Route;
 
@@ -28,6 +29,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/profile/password', [ProfileController::class, 'password'])->name('profile.password');
     Route::get('/sections', [SectionController::class, 'index'])->name('sections.index');
     Route::get('/registrations', [RegistrationController::class, 'index'])->name('registrations.index');
+    Route::get('/registrations/export/{term}', [RegistrationSlipController::class, 'download'])->name('registrations.export');
     Route::post('/sections/{section}/register', [RegistrationController::class, 'store'])->name('registrations.store');
     Route::delete('/registrations/{registration}', [RegistrationController::class, 'destroy'])->name('registrations.destroy');
     Route::get('/billing', [BillingController::class, 'index'])->name('billing.index');
