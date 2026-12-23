@@ -29,13 +29,7 @@ class AuthController extends Controller
         ]);
         $user = User::where('username', $credentials['login'])->orWhere('email', $credentials['login'])->first();
 
-        if (! $user) {
-            $message = $this->defects->active('auth_user_enumeration')
-                ? 'Tài khoản không tồn tại.'
-                : 'Thông tin đăng nhập không hợp lệ.';
-            return back()->withErrors(['login' => $message])->onlyInput('login');
-        }
-        if ($user->status !== 'active') {
+        if (! $user || $user->status !== 'active') {
             return back()->withErrors(['login' => 'Thông tin đăng nhập không hợp lệ.'])->onlyInput('login');
         }
         if ($user->locked_until?->isFuture()) {

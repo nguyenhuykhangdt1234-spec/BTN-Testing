@@ -80,7 +80,7 @@
             </div>
             <div class="certificate-span-2 d-flex gap-2 flex-wrap">
                 <button data-testid="submit-request" class="btn btn-primary primary" type="submit">Gửi đăng ký</button>
-                <button data-testid="reset-form" class="btn btn-outline-secondary ghost" type="reset">Nhập lại</button>
+                <a data-testid="reset-form" class="btn btn-outline-secondary ghost" href="{{ route('certificates.index') }}">Nhập lại</a>
             </div>
         </div>
     </form>

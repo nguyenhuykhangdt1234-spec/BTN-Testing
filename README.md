@@ -27,6 +27,25 @@ Mã sửa giai đoạn 1 và mã Xuất phiếu giai đoạn 2 được giảng 
 
 Bản này đã có Đăng nhập và Đăng ký cấp giấy xác nhận. Đặt `DB_DATABASE=software_testing_lab_selenium` trong `.env` của **bản Laravel dành cho Selenium**, tạo và seed database thử nghiệm đó, rồi chạy web trên cổng riêng. Thư mục `selenium/` không được cấp sẵn: nhóm tự tạo nó, tự thiết kế test case, Page Object và các file kiểm thử theo [đề bài 2](docs/BAI_2_KIEM_THU_HOP_DEN_SELENIUM.md) và [hướng dẫn bài 2](docs/HUONG_DAN_BAI_2_SELENIUM.md).
 
+### Chạy test Selenium
+
+Mở hai cửa sổ PowerShell tại thư mục này để chạy web ở cổng 8010 và 8011:
+
+```powershell
+$env:DB_DATABASE='software_testing_lab_selenium'; php artisan serve --port=8010 --no-reload
+```
+
+```powershell
+$env:DB_DATABASE='software_testing_lab_selenium'; php artisan serve --port=8011 --no-reload
+```
+
+Rồi chạy test trong thư mục `selenium` (báo cáo nằm ở `selenium/artifacts`):
+
+```powershell
+pip install -r requirements.txt
+python -m pytest --html=artifacts/bao_cao.html --self-contained-html
+```
+
 ## Dùng cùng mã nguồn cho bài 3
 
 Bản này cũng có Hồ sơ cá nhân, Tìm lớp học phần và Đăng ký của tôi. Nhóm dùng database thử nghiệm riêng, ví dụ `software_testing_lab_bai3`, và tự thiết kế test case cùng Selenium theo [đề bài 3](docs/BAI_3_KIEM_THU_HOP_DEN_HO_SO_VA_HOC_PHAN.md). Các lỗi có chủ đích của hồ sơ và sĩ số lớp vẫn còn trong mã khởi đầu.
