@@ -1,0 +1,63 @@
+name: Open PR and auto merge
+
+on:
+  workflow_run:
+    workflows: [Regression]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  create-pr:
+    if: >-
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch != 'main'
+
+    runs-on: ubuntu-latest
+
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BRANCH: ${{ github.event.workflow_run.head_branch }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      TEST_RESULT: ${{ github.event.workflow_run.conclusion }}
+
+    steps:
+      - name: Create or find the pull request
+        shell: bash
+        run: |
+          PR_NUMBER="$(gh pr list \
+            --head "$BRANCH" \
+            --base main \
+            --state open \
+            --json number \
+            --jq '.[0].number // empty')"
+
+          if [ -z "$PR_NUMBER" ]; then
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "Integrate $BRANCH" \
+              --body "Created automatically after regression testing."
+
+            PR_NUMBER="$(gh pr list \
+              --head "$BRANCH" \
+              --base main \
+              --state open \
+              --json number \
+              --jq '.[0].number // empty')"
+          fi
+
+          echo "Pull request: $PR_NUMBER"
+          echo "Regression result: $TEST_RESULT"
+
+          if [ "$TEST_RESULT" = "success" ]; then
+            gh pr merge "$PR_NUMBER" \
+              --auto \
+              --squash \
+              --match-head-commit "$HEAD_SHA"
+          else
+            echo "Regression failed. Pull request will not be merged."
+          fi
