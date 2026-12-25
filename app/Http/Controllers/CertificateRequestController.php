@@ -6,7 +6,6 @@ use App\Exceptions\DomainRuleException;
 use App\Models\CertificateRequest;
 use App\Services\CertificateRequestService;
 use App\Support\CertificateRequestCode as Code;
-use App\Support\DefectSwitch;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -15,10 +14,7 @@ use Illuminate\View\View;
 
 class CertificateRequestController extends Controller
 {
-    public function __construct(
-        private readonly CertificateRequestService $service,
-        private readonly DefectSwitch $defects,
-    ) {}
+    public function __construct(private readonly CertificateRequestService $service) {}
 
     public function index(Request $request): View
     {
@@ -47,8 +43,8 @@ class CertificateRequestController extends Controller
         $validator = Validator::make($input, [
             'certificate_type' => ['bail', 'required', Rule::in(array_keys(CertificateRequest::TYPES))],
             'purpose' => ['bail', 'required', Rule::in(array_keys(CertificateRequest::PURPOSES))],
-            'other_purpose' => ['bail', 'required_if:purpose,other', 'nullable', 'string', 'min:'.($this->defects->active('certificate_other_purpose_nine_characters') ? 9 : 10), 'max:500'],
-            'quantity' => ['bail', 'required', 'integer', 'between:1,'.($this->defects->active('certificate_quantity_six') ? 6 : 5)],
+            'other_purpose' => ['bail', 'required_if:purpose,other', 'nullable', 'string', 'min:10', 'max:500'],
+            'quantity' => ['bail', 'required', 'integer', 'between:1,5'],
             'contact_email' => ['bail', 'required', 'email', 'max:254'],
             'delivery_method' => ['bail', 'required', Rule::in(array_keys(CertificateRequest::DELIVERY_METHODS))],
             'confirm_information' => ['accepted'],

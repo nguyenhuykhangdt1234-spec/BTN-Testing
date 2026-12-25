@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('certificate-request-form');
     const purpose = document.getElementById('purpose');
     const otherField = document.getElementById('other-purpose-field');
     const otherInput = document.getElementById('other-purpose');
@@ -11,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!show) otherInput.value = '';
     };
     purpose.addEventListener('change', updatePurpose);
-    form.addEventListener('reset', () => queueMicrotask(updatePurpose));
     updatePurpose();
 
     const modal = document.getElementById('cancel-confirmation-modal');
