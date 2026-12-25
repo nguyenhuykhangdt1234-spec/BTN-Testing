@@ -1,0 +1,47 @@
+<?php
+
+return [
+    'accepted' => 'Bạn cần xác nhận :attribute.',
+    'confirmed' => 'Giá trị xác nhận :attribute không khớp.',
+    'current_password' => 'Mật khẩu hiện tại không đúng.',
+    'email' => ':attribute phải là địa chỉ email hợp lệ.',
+    'exists' => ':attribute không tồn tại trong hệ thống.',
+    'in' => ':attribute không hợp lệ.',
+    'max' => [
+        'numeric' => ':attribute không được lớn hơn :max.',
+        'string' => ':attribute không được dài quá :max ký tự.',
+    ],
+    'min' => [
+        'numeric' => ':attribute phải từ :min trở lên.',
+        'string' => ':attribute phải có ít nhất :min ký tự.',
+    ],
+    'password' => [
+        'letters' => ':attribute phải có ít nhất một chữ cái.',
+        'numbers' => ':attribute phải có ít nhất một chữ số.',
+        'mixed' => ':attribute phải có chữ hoa và chữ thường.',
+        'symbols' => ':attribute phải có ít nhất một ký tự đặc biệt.',
+        'uncompromised' => ':attribute đã xuất hiện trong dữ liệu bị lộ; vui lòng chọn mật khẩu khác.',
+    ],
+    'regex' => ':attribute không đúng định dạng.',
+    'required' => 'Vui lòng nhập :attribute.',
+    'required_with' => 'Vui lòng nhập :attribute khi đã nhập :values.',
+    'string' => ':attribute phải là chuỗi ký tự.',
+    'unique' => ':attribute đã được sử dụng.',
+    'attributes' => [
+        'login' => 'tên đăng nhập hoặc email',
+        'username' => 'tên đăng nhập',
+        'password' => 'mật khẩu',
+        'password_confirmation' => 'xác nhận mật khẩu mới',
+        'current_password' => 'mật khẩu hiện tại',
+        'email' => 'email',
+        'phone' => 'số điện thoại',
+        'address' => 'địa chỉ',
+        'preferred_contact_method' => 'phương thức liên hệ ưu tiên',
+        'emergency_contact_name' => 'họ tên người liên hệ khẩn cấp',
+        'emergency_contact_phone' => 'số điện thoại người liên hệ khẩn cấp',
+        'section_id' => 'lớp học phần',
+        'request_id' => 'mã yêu cầu',
+        'result' => 'kết quả thanh toán',
+        'confirm' => 'việc khôi phục dữ liệu',
+    ],
+];

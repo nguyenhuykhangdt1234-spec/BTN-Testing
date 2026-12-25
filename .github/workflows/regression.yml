@@ -12,6 +12,8 @@ permissions:
 jobs:
   regression:
     runs-on: ubuntu-latest
+    outputs:
+      selenium: ${{ steps.selenium.outputs.found }}
 
     steps:
       - name: Checkout source code
@@ -41,3 +43,81 @@ jobs:
 
       - name: Run student regression tests
         run: php artisan test tests/Regression
+
+      - name: Check for Selenium tests
+        id: selenium
+        run: |
+          if [ -n "$(find selenium -name 'test_*.py' -print -quit 2>/dev/null)" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  selenium:
+    needs: regression
+    if: needs.regression.outputs.selenium == 'true'
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_DATABASE: software_testing_lab_selenium
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    env:
+      DB_DATABASE: software_testing_lab_selenium
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v6
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_mysql
+          coverage: none
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+
+      - name: Install packages
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          pip install -r selenium/requirements.txt
+
+      - name: Prepare Laravel and database
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan migrate --seed --force
+
+      - name: Start two web servers on the same database
+        run: |
+          for port in 8010 8011; do
+            php artisan serve --host=127.0.0.1 --port=$port --no-reload > web-$port.txt 2>&1 &
+          done
+          for port in 8010 8011; do
+            curl --retry 20 --retry-delay 1 --retry-connrefused -fsS -o /dev/null http://127.0.0.1:$port/login
+          done
+
+      - name: Run Selenium tests
+        working-directory: selenium
+        run: |
+          pytest --junitxml=artifacts/ket_qua.xml --log-file=artifacts/ket_qua.log \
+            --html=artifacts/bao_cao.html --self-contained-html
+
+      - name: Upload Selenium report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: selenium-report
+          path: selenium/artifacts
