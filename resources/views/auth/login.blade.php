@@ -18,7 +18,7 @@
             <h2>Chào mừng trở lại</h2>
             <p class="muted">Đăng nhập bằng tài khoản sinh viên hoặc giảng viên được cấp.</p>
             @if(session('success'))<div class="alert alert-success success compact" data-testid="login-notice" role="status">{{ session('success') }}</div>@endif
-            @if($errors->any())<div class="alert alert-danger danger compact" data-testid="login-error" role="alert">{{ $errors->first() }}</div>@endif
+            @if($errors->any())<div class="alert alert-danger danger compact" data-testid="login-error" role="alert">@foreach($errors->all() as $message)<div>{{ $message }}</div>@endforeach</div>@endif
             <label>Tên đăng nhập hoặc email<input class="form-control" data-testid="login-username" name="login" value="{{ old('login') }}" autocomplete="username" required autofocus @if($errors->has('login')) aria-invalid="true" @endif></label>
             <label>Mật khẩu<input class="form-control" data-testid="login-password" type="password" name="password" autocomplete="current-password" required @if($errors->has('password')) aria-invalid="true" @endif></label>
             <label class="check"><input class="form-check-input" type="checkbox" name="remember" value="1"><span>Ghi nhớ phiên đăng nhập</span></label>
