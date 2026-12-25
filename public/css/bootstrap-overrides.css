@@ -1,0 +1,111 @@
+/* Typography and spacing layered over Bootstrap and the existing UniPortal theme. */
+:root {
+    --bs-body-font-size: 1rem;
+    --bs-body-line-height: 1.55;
+}
+
+html { font-size: 16px; }
+body { font-size: 1rem; line-height: 1.55; }
+.app-shell { grid-template-columns: 292px minmax(0, 1fr); }
+.sidebar { padding: 28px 22px; }
+.main { padding: 32px clamp(20px, 3vw, 48px); }
+
+.brand strong, .login-brand strong { font-size: 17px; }
+.brand small, .login-brand small { font-size: 11px; letter-spacing: 1px; }
+.account-card strong { font-size: 15px; }
+.account-card small { font-size: 12px; line-height: 1.4; }
+.nav a { font-size: 15px; line-height: 1.35; }
+.sidebar-note strong, .sidebar-note p { font-size: 12px; }
+.logout { font-size: 15px; text-decoration: none; }
+.topbar h1 { font-size: clamp(27px, 2.5vw, 34px); line-height: 1.2; }
+.eyebrow { font-size: 12px; letter-spacing: 1.1px; }
+.reference-pill { font-size: 13px; }
+.footer { font-size: 12px; }
+
+.panel h2 { font-size: 21px; line-height: 1.3; }
+.panel p, .login-card > p, .hero-card p, .roadmap-intro p { font-size: 15px; }
+.panel-head > a, .text-link { font-size: 14px; }
+.alert { font-size: 15px; line-height: 1.45; }
+.notice, .empty { font-size: 14px; }
+.legend { font-size: 12px; }
+
+label { font-size: 14px; line-height: 1.4; }
+label small, .form-text { font-size: 12px; line-height: 1.4; }
+input, textarea, select, .form-control, .form-select {
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 42px;
+}
+textarea.form-control { min-height: 92px; }
+.form-check-input { min-height: 1em; }
+.contact-preference { display: grid; gap: 10px; }
+.contact-preference > label { margin: 0; }
+.contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 5px; }
+.contact-field { display: grid; align-content: start; gap: 7px; min-width: 0; padding: 16px; border: 1px solid var(--bs-border-color); border-radius: 12px; background: var(--bs-light-bg-subtle); }
+.contact-field.is-preferred { border-color: var(--bs-primary); background: var(--bs-primary-bg-subtle); }
+.contact-field label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0; }
+.contact-field small { font-size: 12px; line-height: 1.4; }
+.contact-note { font-size: 12px; font-weight: 700; color: var(--bs-primary); }
+.certificate-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.certificate-form-grid > div { min-width: 0; }
+.certificate-form-grid .certificate-span-2 { grid-column: 1 / -1; }
+.certificate-form-grid .form-label { font-weight: 700; margin-bottom: 7px; }
+.certificate-fieldset { border: 1px solid var(--bs-border-color); border-radius: 12px; padding: 14px 18px; }
+.certificate-fieldset legend { float: none; width: auto; font-size: 14px; padding: 0 5px; }
+.certificate-fieldset .form-check { margin-bottom: 10px; }
+.certificate-fieldset .form-check:last-of-type { margin-bottom: 0; }
+.certificate-form-grid .form-check { display: flex; align-items: flex-start; gap: 9px; }
+.certificate-form-grid .form-check-input { width: 18px; height: 18px; min-height: 18px; flex: none; margin: 1px 0 0; }
+.certificate-form-grid .form-check-label { font-weight: 500; }
+.certificate-form-grid [hidden] { display: none !important; }
+.certificate-dialog { width: min(440px, calc(100% - 24px)); border: 1px solid var(--bs-border-color); border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.2); }
+.certificate-dialog::backdrop { background: rgba(8, 24, 42, .5); }
+.certificate-dialog h2 { font-size: 21px; }
+.btn, .logout.btn { font-size: 15px; line-height: 1.4; }
+.btn.small, .btn.btn-sm { font-size: 13px; }
+.btn:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 3px solid rgba(35, 107, 164, .25);
+    outline-offset: 2px;
+}
+
+.badge { font-size: 12px; line-height: 1.3; }
+.readonly-grid small { font-size: 12px; }
+.readonly-grid strong { font-size: 16px; line-height: 1.35; }
+.metric small { font-size: 12px; }
+.metric strong { font-size: 29px; }
+.metric strong em, .metric div > span { font-size: 13px; }
+.course-code { font-size: 13px; }
+.class-list strong, table td > strong { font-size: 15px; }
+.class-list small, table td small { font-size: 12px; }
+
+.table { --bs-table-bg: transparent; margin-bottom: 0; }
+.table th, th { font-size: 12px; line-height: 1.35; letter-spacing: .55px; }
+.table td, td { font-size: 14px; line-height: 1.45; }
+.pagination nav > div:last-child { font-size: 13px; }
+
+.rule-strip strong, .timeline strong, .invoice-lines div, .invoice-total span { font-size: 14px; }
+.rule-strip small, .timeline small, .simulation { font-size: 12px; }
+.invoice-top h2 { font-size: 23px; }
+.invoice-total strong { font-size: 31px; }
+.invoice-total em { font-size: 13px; }
+.story-copy p { font-size: 17px; }
+.story-foot, .story-metrics span, .demo-access, .security-note { font-size: 12px; }
+.login-card h2 { font-size: 29px; }
+
+@media (max-width: 900px) {
+    .app-shell { grid-template-columns: 1fr; }
+    .main { padding: 24px 18px; }
+    .sidebar { position: static; width: 100%; height: auto; }
+    .nav a { font-size: 14px; }
+    .logout { font-size: 14px; }
+}
+
+@media (max-width: 560px) {
+    .main { padding: 18px 12px; }
+    .topbar h1 { font-size: 27px; }
+    .contact-fields { grid-template-columns: 1fr; }
+    .certificate-form-grid { grid-template-columns: 1fr; }
+    .table th, th { font-size: 11px; }
+    .table td, td { font-size: 13px; }
+}
+
