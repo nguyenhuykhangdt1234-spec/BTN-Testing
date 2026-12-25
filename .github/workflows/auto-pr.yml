@@ -2,7 +2,7 @@ name: Open PR and auto merge
 
 on:
   workflow_run:
-    workflows: [Regression]
+    workflows: ["Regression"]
     types: [completed]
 
 permissions:
