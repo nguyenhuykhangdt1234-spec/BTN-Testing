@@ -1,0 +1,43 @@
+name: Regression
+
+on:
+  push:
+    branches:
+      - '**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v6
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring
+          coverage: none
+
+      - name: Install PHP packages
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Prepare Laravel
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Run baseline unit tests
+        run: php artisan test tests/Unit
+
+      - name: Verify student unit tests are present
+        run: |
+          test -n "$(find tests/Regression -maxdepth 1 -name '*Test.php' -print -quit)"
+
+      - name: Run student regression tests
+        run: php artisan test tests/Regression
