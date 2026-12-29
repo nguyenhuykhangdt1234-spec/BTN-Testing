@@ -1,12 +1,17 @@
 @extends('layouts.app')
-@section('title', 'Môn học đăng ký')
+@section('title', 'Đăng ký của tôi')
 @section('section', 'ĐĂNG KÝ HỌC PHẦN')
-@section('heading', 'Môn học đăng ký · '.($term?->name ?? 'Chưa có học kỳ đang hoạt động'))
+@section('heading', 'Đăng ký của tôi · '.($term?->name ?? 'Chưa có học kỳ đang hoạt động'))
 @section('content')
 <section class="panel card shadow-sm table-panel">
     <div class="panel-head">
         <div><span class="eyebrow">ĐĂNG KÝ TRONG HỌC KỲ</span><h2>Các học phần của tôi</h2></div>
-        <a class="btn btn-primary primary" style='color:white' href="{{ route('sections.index') }}">+ Thêm lớp</a>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-primary btn-sm small" href="{{ route('sections.index') }}">+ Thêm lớp</a>
+            @if($term)
+                <a class="btn btn-primary btn-sm" href="{{ route('registrations.export', $term) }}">Xuất phiếu đăng ký</a>
+            @endif
+        </div>
     </div>
     <div class="table-wrap">
         <table class="table table-hover align-middle mb-0">
