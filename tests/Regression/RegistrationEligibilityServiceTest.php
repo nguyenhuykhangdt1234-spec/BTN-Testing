@@ -66,6 +66,14 @@ class RegistrationEligibilityServiceTest extends TestCase
             'TC_RE_12 | 8.3 | BVA | dung bien 30 tin chi va lich tiep giap' => [
                 27, 3, $existingSlot, $adjacentSlot, [101], [101], true, null, 30,
             ],
+	    'TC_RE_13 | 8.3 | DT | vuot tin chi, trung lich VA thieu tien quyet -> uu tien tin chi' => [
+    28, 3, $existingSlot, $conflictSlot, [101, 205], [], false, 'REG_CREDIT_LIMIT', null,
+	    
+	    ],
+	    'TC_RE_14 | 8.3 | DT | dau vao tin chi sai VA thieu tien quyet -> uu tien tin chi' => [
+    10, 0, $existingSlot, $freeSlot, [101, 205], [], false, 'REG_CREDIT_INPUT', null,
+	    ],
+
         ];
     }
 
