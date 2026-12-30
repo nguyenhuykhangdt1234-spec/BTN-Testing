@@ -2,14 +2,13 @@
 
 namespace App\Services;
 
-use App\Support\DefectSwitch;
 use InvalidArgumentException;
 
 class ScheduleConflictChecker
 {
     /**
-     * @param  array<int, array{weekday: int, start_time: string, end_time: string}>  $registeredSlots
-     * @param  array{weekday: int, start_time: string, end_time: string}  $candidate
+     * @param array<int, array{weekday: int, start_time: string, end_time: string}> $registeredSlots
+     * @param array{weekday: int, start_time: string, end_time: string} $candidate
      */
     public function hasConflict(array $registeredSlots, array $candidate): bool
     {
@@ -30,11 +29,7 @@ class ScheduleConflictChecker
                 throw new InvalidArgumentException('Lịch học hiện có chứa khoảng thời gian không hợp lệ.');
             }
 
-            $overlaps = (new DefectSwitch)->active('unit_schedule_touching_conflict')
-                ? $slotStart <= $candidateEnd && $slotEnd >= $candidateStart
-                : $slotStart < $candidateEnd && $slotEnd > $candidateStart;
-
-            if ($overlaps) {
+            if ($slotStart < $candidateEnd && $slotEnd > $candidateStart) {
                 return true;
             }
         }

@@ -112,7 +112,7 @@ jobs:
       - name: Run Selenium tests
         working-directory: selenium
         run: |
-          pytest --junitxml=artifacts/ket_qua.xml --log-file=artifacts/ket_qua.log \
+          pytest --log-file=artifacts/ket_qua.log \
             --html=artifacts/bao_cao.html --self-contained-html
 
       - name: Upload Selenium report
