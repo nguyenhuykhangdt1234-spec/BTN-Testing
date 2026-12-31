@@ -1,6 +1,6 @@
 # UniPortal – mã khởi đầu bài 1
 
-Đây là ứng dụng Laravel dùng cho bài **Kiểm thử đơn vị và CI/CD**. Bản này chưa có chức năng Xuất phiếu đăng ký học phần và còn các lỗi có chủ đích trong những module được giao. Đọc [đề bài](docs/BAI_1_KIEM_THU_DON_VI_CICD.md), [đặc tả](docs/SRS_BAI_1_DON_VI_CICD.md) và [hướng dẫn](docs/HUONG_DAN_BAI_1_CICD.md) trước khi viết test.
+Đây là ứng dụng Laravel dùng cho bài **Kiểm thử đơn vị và CI/CD**. 
 
 ## Chạy unit test
 
